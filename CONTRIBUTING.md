@@ -75,6 +75,11 @@ Secrets du dépôt (Settings → Secrets and variables → Actions) :
 | `ANDROID_KEYSTORE_PASSWORD` | mot de passe du keystore (alias `youliar`) |
 | `PLAY_SERVICE_ACCOUNT_JSON` | clé JSON du compte de service Google Cloud autorisé dans la Play Console (publication) |
 
+Envoi manuel d'un AAB (première version, CI indisponible) : `scripts/release/play_upload.py`
+(mode d'emploi en tête du fichier ; clé `~/.tauri/youliar-play-publisher.json`). Tant que
+l'app n'a jamais été publiée, Google n'accepte par l'API qu'une release `--status draft`.
+Configuration de la console et réponses aux déclarations : `store/README.md`.
+
 Variable facultative `PLAY_TRACK` (Settings → Variables) : piste Google Play visée,
 `production` par défaut (`internal`, `alpha`, `beta` pour tester).
 

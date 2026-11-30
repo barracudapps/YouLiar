@@ -25,8 +25,13 @@ anglais ; commentaires et textes d'interface en français.
 - `src-tauri/gen/android` — projet Android versionné (manifeste avec autorisations, signature
   si `keystore.properties` existe).
 - `.github/workflows/release.yml` — à chaque tag `vx.y.z` : vérifie les versions, release
-  brouillon (texte = section du CHANGELOG), builds macOS universel / Windows / Linux / APK,
-  puis publication → les apps installées se mettent à jour.
+  brouillon (texte = section du CHANGELOG), builds macOS universel / Windows / Linux,
+  publication → les apps de bureau se mettent à jour ; l'AAB Android part sur Google Play
+  (production, examen de Google), Play met lui-même les téléphones à jour.
+- `store/` — fiche Google Play (textes fr-FR, icône, bannière, 8 captures) et `README.md` :
+  identifiants de la console, réponses aux déclarations, compte de service. Captures et
+  visuels régénérés par `scripts/store/shots.sh` et `graphics.sh` (vraies vues du moteur
+  via `crates/youliar-core/examples/store_views.rs`). `PRIVACY.md` : politique publiée.
 - `ui/` — `app.js` (écrans), `web-shim.js` (émule `window.__TAURI__` dans le navigateur :
   wasm + localStorage + WebSocket, reprise après rechargement via sessionStorage),
   `media.js`, `fx.js`, `light.js`, `edge.html`, `style.css` (tailles en `rem` : le réglage
@@ -97,8 +102,11 @@ L'identifiant de signature fixe garde les autorisations micro/caméra entre deux
    `gh workflow run release.yml -R barracudapps/YouLiar --ref master -f tag=vx.y.z`
    (`-f android_only=true` ne recompile que l'APK d'une release déjà publiée). Suivre avec
    `gh run watch <id> --exit-status` en arrière-plan (~15 min, Android le plus long).
-4. Contrôler : `latest.json` de la release (9 entrées darwin/linux/windows), APK présent et
-   signé (`apksigner verify --print-certs`, SHA-256 `8cd44268…17fb`).
+4. Contrôler : `latest.json` de la release (9 entrées darwin/linux/windows) ; job android
+   vert et étape « Publier sur Google Play » passée (sinon AAB dans les artefacts du run,
+   envoi manuel avec `scripts/release/play_upload.py`). Chaque envoi Play exige un
+   `versionCode` nouveau (déduit de la version) : jamais deux envois du même tag.
+   Après un changement visible de l'UI : régénérer les captures et les remplacer sur Play.
 5. Installer sur ce Mac le build de la CI (`YouLiar_universal.app.tar.gz`, extrait dans un
    dossier vide du bloc-notes), ou laisser l'app installée se mettre à jour via son bandeau.
 
@@ -120,7 +128,9 @@ ne jamais les régénérer (les apps installées refuseraient les mises à jour)
 - Halo : comportement réel testé sur l'écran de l'utilisateur ; la fenêtre principale est
   ramenée dans le cadre puis restaurée.
 - Pas encore testé sur un vrai téléphone (avertissement de certificat iPhone notamment ;
-  APK Android jamais installé sur un appareil).
+  app Android jamais installée sur un appareil : à faire dès la mise en ligne sur Play).
+- Google Play : 0.12.1 envoyée à l'examen le 2026-11-30 (première version). Suivre l'état
+  dans la console (Publication → vue d'ensemble) ; un refus arrive par e-mail avec le motif.
 - Mise à jour réelle d'une version installée vers la suivante pas encore observée : à
   vérifier à la 0.11.1 (bandeau sur l'accueil, installation, redémarrage).
 - Mises à jour : en `cargo run`/debug, aucune vérification (`cfg!(debug_assertions)`) ; pour
