@@ -188,6 +188,12 @@ label.check input { width: 22px; height: 22px; accent-color: var(--accent); }
 
 /* Profils */
 .profile .row { flex-wrap: nowrap; }
+/* Téléphone étroit (360 px) : les boutons passent sous le nom au lieu de déborder. */
+@media (max-width: 440px) {
+  .profile .row { flex-wrap: wrap; }
+  .profile .row > .grow { flex: 1 1 calc(100% - 70px); min-width: 0; }
+  .profile .row > [data-cal] { flex: 1; }
+}
 .idcard { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
 .idcard > div { background: var(--bg2); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
 .idcard span { font-size: .78rem; color: var(--muted); }
