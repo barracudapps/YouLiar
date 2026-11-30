@@ -57,8 +57,12 @@ refusent proprement au lieu d'échouer en pleine partie.
 
 Pousser le tag `vx.y.z` déclenche `.github/workflows/release.yml` : vérification que le tag
 correspond aux numéros de version, release brouillon avec la section du CHANGELOG, builds
-macOS universel / Windows / Linux / Android, puis publication. Les apps installées voient
-la mise à jour dès que la release est publique (`latest.json` de la dernière release).
+macOS universel / Windows / Linux, puis publication. Les apps installées voient la mise à
+jour dès que la release est publique (`latest.json` de la dernière release). En parallèle,
+l'App Bundle Android part en production sur Google Play (notes « Nouveautés » tirées du
+CHANGELOG, 500 caractères) ; les téléphones le reçoivent après l'examen de Google. Chaque
+envoi à Google Play exige un `versionCode` nouveau, déduit de la version : un tag déjà
+envoyé ne peut pas être renvoyé, il faut une version corrective.
 Un tag déjà poussé se recompile depuis l'onglet Actions (« Run workflow »).
 
 Secrets du dépôt (Settings → Secrets and variables → Actions) :
@@ -69,10 +73,15 @@ Secrets du dépôt (Settings → Secrets and variables → Actions) :
 | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | son mot de passe |
 | `ANDROID_KEYSTORE_BASE64` | `base64 -i ~/.tauri/youliar-android.jks` |
 | `ANDROID_KEYSTORE_PASSWORD` | mot de passe du keystore (alias `youliar`) |
+| `PLAY_SERVICE_ACCOUNT_JSON` | clé JSON du compte de service Google Cloud autorisé dans la Play Console (publication) |
 
-**Ces deux clés ne se remplacent pas** : sans la clé minisign, les apps installées
-refusent toute nouvelle version ; sans le keystore, Android refuse d'installer l'APK
-par-dessus. Les sauvegarder hors de cette machine.
+Variable facultative `PLAY_TRACK` (Settings → Variables) : piste Google Play visée,
+`production` par défaut (`internal`, `alpha`, `beta` pour tester).
+
+**La clé minisign ne se remplace pas** : sans elle, les apps installées refusent toute
+nouvelle version. Le keystore Android est la *clé d'importation* Google Play (Google signe
+lui-même les APK livrés aux téléphones) : perdue, elle se réinitialise depuis la Play
+Console, mais en plusieurs jours. Les sauvegarder hors de cette machine.
 
 Build local avec les paquets de mise à jour :
 

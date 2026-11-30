@@ -9,7 +9,10 @@ en mentant ou non. La machine rend un verdict, les autres votent, et on compte l
 
 ## Installer
 
-Chaque version publiée se trouve dans les
+**Android** : sur [Google Play](https://play.google.com/store/apps/details?id=com.barracudapps.youliar),
+qui installe aussi les mises à jour.
+
+**Ordinateur** : chaque version publiée se trouve dans les
 [releases GitHub](https://github.com/barracudapps/YouLiar/releases/latest) :
 
 | Système | Fichier | Mises à jour |
@@ -17,7 +20,6 @@ Chaque version publiée se trouve dans les
 | macOS (Apple Silicon et Intel) | `YouLiar_x.y.z_universal.dmg` | automatiques, dans l'app |
 | Windows | `YouLiar_x.y.z_x64-setup.exe` | automatiques, dans l'app |
 | Linux | `.AppImage` (mises à jour) ou `.deb` | automatiques avec l'AppImage |
-| Android | `YouLiar_x.y.z_android.apk` | l'app signale la version et ouvre l'APK |
 
 L'application vérifie au démarrage puis toutes les 6 heures ; un bandeau propose
 d'installer la nouvelle version, qui redémarre l'app. Rien ne s'installe sans un clic,
@@ -27,8 +29,10 @@ refusés si la signature ne correspond pas à la clé publique de `tauri.conf.js
 Premier lancement : l'app n'est pas notariée par Apple ni signée pour Windows.
 Sur macOS, clic droit sur YouLiar → Ouvrir (ou Réglages → Confidentialité et sécurité →
 Ouvrir quand même) ; sur Windows, SmartScreen → Informations complémentaires → Exécuter.
-Sur Android, autoriser l'installation depuis le navigateur. Les mises à jour suivantes ne
-redemandent rien sur ordinateur.
+Les mises à jour suivantes ne redemandent rien.
+
+[Politique de confidentialité](PRIVACY.md) : aucune donnée n'est envoyée à l'éditeur ni à
+un tiers ; voix et image sont analysées sur l'appareil puis oubliées.
 
 iOS n'est pas publié : distribuer une app iPhone demande un compte Apple Developer
 (TestFlight ou App Store).
@@ -65,8 +69,9 @@ npx tauri ios init && npx tauri ios dev           # Xcode requis (macOS)
 ```
 
 * **Android** : le projet est versionné dans `src-tauri/gen/android` (autorisations micro,
-  caméra et réseau local déjà déclarées dans `AndroidManifest.xml`). Les APK de version
-  sont signés si `src-tauri/gen/android/keystore.properties` existe (créé par la CI).
+  caméra et réseau local déjà déclarées dans `AndroidManifest.xml`). Les App Bundles (AAB)
+  de version sont signés si `src-tauri/gen/android/keystore.properties` existe (créé par la
+  CI). Fiche, captures et réponses de la console Google Play : `store/README.md`.
 * **iOS** : les textes d'autorisation micro / caméra / réseau local sont dans
   `src-tauri/Info.plist`. Pour la découverte automatique (broadcast UDP), Apple exige
   l'entitlement `com.apple.developer.networking.multicast` (sur demande). Sans lui, il
