@@ -6,6 +6,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 Les versions 0.1.0 à 0.3.0 sont des étapes de développement antérieures à l'historique git,
 qui commence à 0.4.0. Elles sont décrites ici pour garder la trace des choix, sans tag.
 
+## [0.12.0] — 2026-11-30
+
+### Ajouté
+- **Google Play** : l'application Android est publiée sur le Play Store, qui installe aussi
+  ses mises à jour.
+- **Politique de confidentialité** (PRIVACY.md) : aucune donnée n'est envoyée à l'éditeur
+  ni à un tiers ; voix et image sont analysées sur l'appareil puis oubliées.
+
+### Corrigé
+- Écran « Joueurs » sur les téléphones étroits : les boutons ne sortent plus de l'écran.
+
 ## [0.11.0] — 2026-11-22
 
 ### Ajouté
