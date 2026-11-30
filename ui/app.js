@@ -9,6 +9,8 @@ const TAURI = window.__TAURI__ ?? (await import('./web-shim.js').then((m) => m.i
   return null;
 }));
 const WEB = !!TAURI?.web;
+/** Application Android : Google Play installe lui-même les mises à jour. */
+const ANDROID = !WEB && /Android/i.test(navigator.userAgent);
 /** Invitation reçue par lien (#join=code) : utilisée pour rejoindre depuis le navigateur. */
 const INVITE = (() => {
   const p = new URLSearchParams(location.hash.slice(1));
@@ -514,7 +516,7 @@ SCREENS.settings = () => {
       <p class="small">Tes profils (empreinte vocale, pouls de repos, réponses apprises) restent <b>uniquement sur cet appareil</b>. Ni la voix ni l'image ne sont enregistrées ou envoyées.</p>
       <button class="ghost danger" id="wipe">🗑 Effacer toutes mes données</button>
     </section>
-    ${WEB ? '' : `<div id="update-slot"></div>
+    ${WEB || ANDROID ? '' : `<div id="update-slot"></div>
     <p class="center"><button class="ghost" id="update-check">🔄 Rechercher une mise à jour</button></p>`}
     <p class="center muted small" id="about">YouLiar</p>`;
   bindCommon();

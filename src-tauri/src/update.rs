@@ -4,9 +4,9 @@
 //! - Bureau : le greffon updater de Tauri lit `latest.json` dans la dernière release,
 //!   vérifie la signature minisign avec la clé publique de `tauri.conf.json`, installe et
 //!   relance l'application.
-//! - Android : pas d'installation silencieuse possible hors Play Store ; on compare la
-//!   dernière release à la version courante et on ouvre le lien de l'APK, qu'Android installe
-//!   par-dessus (même clé de signature).
+//! - Android : l'application est distribuée par Google Play, qui installe lui-même les
+//!   nouvelles versions. Rien à vérifier ici : un lien vers GitHub proposerait une version
+//!   pas encore validée par Google, et signée autrement que celle du Play Store.
 //!
 //! L'interface est prévenue par l'événement `update-available` ; rien n'est installé sans
 //! que le joueur le demande, pour ne jamais couper une partie.
@@ -14,11 +14,7 @@
 use serde::Serialize;
 use std::sync::Mutex;
 use std::time::Duration;
-use tauri::{AppHandle, Emitter, Manager, State};
-
-/// Dépôt public qui porte les releases.
-#[cfg(mobile)]
-const LATEST_RELEASE_API: &str = "https://api.github.com/repos/barracudapps/YouLiar/releases/latest";
+use tauri::{AppHandle, Emitter, State};
 
 /// Délai entre deux vérifications pendant que l'application reste ouverte.
 const CHECK_EVERY: Duration = Duration::from_secs(6 * 3600);
@@ -35,8 +31,6 @@ pub struct UpdateInfo {
 pub struct UpdateState {
     #[cfg(desktop)]
     pending: Mutex<Option<tauri_plugin_updater::Update>>,
-    #[cfg(mobile)]
-    pending: Mutex<Option<(UpdateInfo, String)>>,
     /// Empêche deux installations simultanées (double clic).
     installing: Mutex<bool>,
 }
@@ -44,7 +38,7 @@ pub struct UpdateState {
 /// Lance la vérification au démarrage puis périodiquement. Les versions de développement
 /// ne vérifient pas : elles se croiraient toujours en retard ou en avance.
 pub fn spawn_checks(app: AppHandle) {
-    if cfg!(debug_assertions) {
+    if cfg!(debug_assertions) || cfg!(mobile) {
         return;
     }
     tauri::async_runtime::spawn(async move {
@@ -65,6 +59,7 @@ pub fn spawn_checks(app: AppHandle) {
 
 #[cfg(desktop)]
 async fn check(app: &AppHandle) -> Result<Option<UpdateInfo>, String> {
+    use tauri::Manager;
     use tauri_plugin_updater::UpdaterExt;
     let update = app.updater().map_err(|e| e.to_string())?.check().await.map_err(|e| e.to_string())?;
     let info = update.as_ref().map(|u| UpdateInfo { version: u.version.clone(), notes: u.body.clone(), in_app: true });
@@ -73,46 +68,8 @@ async fn check(app: &AppHandle) -> Result<Option<UpdateInfo>, String> {
 }
 
 #[cfg(mobile)]
-async fn check(app: &AppHandle) -> Result<Option<UpdateInfo>, String> {
-    #[derive(serde::Deserialize)]
-    struct Asset {
-        browser_download_url: String,
-    }
-    #[derive(serde::Deserialize)]
-    struct Release {
-        tag_name: String,
-        body: Option<String>,
-        #[serde(default)]
-        assets: Vec<Asset>,
-    }
-    let release: Release = reqwest::Client::new()
-        .get(LATEST_RELEASE_API)
-        .header("User-Agent", "YouLiar")
-        .header("Accept", "application/vnd.github+json")
-        .timeout(Duration::from_secs(20))
-        .send()
-        .await
-        .and_then(|r| r.error_for_status())
-        .map_err(|e| e.to_string())?
-        .json()
-        .await
-        .map_err(|e| e.to_string())?;
-    let apk = release.assets.into_iter().map(|a| a.browser_download_url).find(|u| u.ends_with(".apk"));
-    let found = match (apk, newer_than(&release.tag_name, env!("CARGO_PKG_VERSION"))) {
-        (Some(url), Some(version)) => Some((UpdateInfo { version, notes: release.body, in_app: false }, url)),
-        _ => None,
-    };
-    let info = found.as_ref().map(|(i, _)| i.clone());
-    *app.state::<UpdateState>().pending.lock().unwrap() = found;
-    Ok(info)
-}
-
-/// Version de `tag` (`v1.2.3` ou `1.2.3`) si elle est strictement plus récente que `current`.
-#[cfg_attr(not(mobile), allow(dead_code))]
-fn newer_than(tag: &str, current: &str) -> Option<String> {
-    let latest = semver::Version::parse(tag.trim_start_matches('v')).ok()?;
-    let current = semver::Version::parse(current).ok()?;
-    (latest > current).then(|| latest.to_string())
+async fn check(_app: &AppHandle) -> Result<Option<UpdateInfo>, String> {
+    Ok(None)
 }
 
 /// Vérification à la demande (bouton des réglages).
@@ -162,22 +119,6 @@ async fn install(app: &AppHandle, state: &UpdateState) -> Result<(), String> {
 }
 
 #[cfg(mobile)]
-async fn install(app: &AppHandle, state: &UpdateState) -> Result<(), String> {
-    use tauri_plugin_opener::OpenerExt;
-    let url = state.pending.lock().unwrap().as_ref().map(|(_, url)| url.clone()).ok_or("Aucune mise à jour à installer.")?;
-    app.opener().open_url(url, None::<&str>).map_err(|e| e.to_string())
-}
-
-#[cfg(test)]
-mod tests {
-    use super::newer_than;
-
-    #[test]
-    fn compares_release_tags_with_the_running_version() {
-        assert_eq!(newer_than("v0.11.0", "0.10.0").as_deref(), Some("0.11.0"));
-        assert_eq!(newer_than("0.10.1", "0.10.0").as_deref(), Some("0.10.1"));
-        assert_eq!(newer_than("v0.10.0", "0.10.0"), None);
-        assert_eq!(newer_than("v0.9.9", "0.10.0"), None, "ordre numérique, pas alphabétique");
-        assert_eq!(newer_than("nightly", "0.10.0"), None);
-    }
+async fn install(_app: &AppHandle, _state: &UpdateState) -> Result<(), String> {
+    Err("Les mises à jour arrivent par Google Play.".into())
 }
