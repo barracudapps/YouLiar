@@ -1,0 +1,27 @@
+Qui ment autour de la table ? YouLiar transforme ton téléphone en détecteur de mensonges de soirée. Réponds aux questions, mens quand la machine te le demande… et tente de berner tout le monde.
+
+🎮 COMMENT ÇA MARCHE
+• Chaque joueur calibre sa voix une fois (environ 3 minutes) : la machine apprend ton ton, ton débit, tes silences, ton temps de réponse.
+• À chaque manche, un joueur passe sur la sellette. Un autre choisit la question ; la machine lui souffle en secret : MENS ou DIS LA VÉRITÉ.
+• Il répond à voix haute. La machine rend son verdict… sous scellés.
+• Les autres votent : mensonge ou vérité ? Révélation, points, et la machine apprend de ses erreurs.
+
+🕵️ CE QUE LA MACHINE ÉCOUTE
+Hauteur et tremblement de la voix, débit, hésitations, silences, temps de réponse. Avec la caméra (facultative) : pouls estimé et agitation. Après chaque manche, elle montre ce qui t'a trahi.
+
+🎉 POUR TOUTES LES SOIRÉES
+• Mode jeu : manches, consignes secrètes, votes, paris « sûr de moi », bonus de série et trophées.
+• Mode libre : une salle d'interrogatoire où chacun pose les questions qu'il veut.
+• 5 histoires pour jouer dans un rôle : agent du KGB, espion de la CIA, star de cinéma, meurtre au manoir, mutinerie à bord.
+• 4 paquets de questions : léger, soirée, profond, mélange — ou tes propres questions.
+• Sur un seul téléphone qu'on se passe, ou chacun le sien sur le même Wi-Fi.
+• Les amis sans l'application rejoignent depuis leur navigateur en scannant un QR code.
+• Partage des résultats en fin de partie, taille du texte réglable.
+
+🔒 TA VIE PRIVÉE
+Aucun compte, aucune publicité, aucun serveur. La voix et l'image sont analysées sur le téléphone puis oubliées : rien n'est enregistré ni envoyé. Les parties à plusieurs restent sur le réseau local et sont chiffrées.
+
+⚠️ C'EST UN JEU
+YouLiar mesure des signes de stress et des écarts par rapport à tes habitudes. C'est un jeu de divertissement : aucun algorithme ne détecte réellement le mensonge (les polygraphes non plus). Ne l'utilise pas pour juger quelqu'un pour de vrai, et le pouls affiché n'est pas une mesure médicale.
+
+Application en français. Le micro est nécessaire ; la caméra est facultative.
