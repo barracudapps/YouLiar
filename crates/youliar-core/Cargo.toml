@@ -7,10 +7,13 @@ description = "Moteur d'analyse (voix, caméra), modèle par joueur et logique d
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
 rustfft = "6"
 rand = "0.8"
 spake2 = "0.4"
 chacha20poly1305 = "0.10"
 hkdf = "0.12"
 sha2 = "0.10"
+
+[dev-dependencies]
+# Tests du protocole et exemple store_views.
+serde_json = "1"
