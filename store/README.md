@@ -29,6 +29,14 @@ un changement visible de l'interface : `scripts/docs/readme.sh`, `scripts/store/
 puis `scripts/store/play_listing.py` remplace icône, bannière et captures de la fiche fr-FR
 (le compte de service doit avoir le droit « Gérer la présence sur le Play Store »).
 
+## Film publicitaire
+
+`docs/promo/video/youliar-horizontal.mp4` (16:9) et `youliar-vertical.mp4` (9:16), 32 s,
+régénérés par `scripts/ad/build.sh`. La fiche Play n'accepte qu'une **URL YouTube** pour la
+vidéo promotionnelle : publier d'abord le format horizontal sur YouTube (chaîne de l'éditeur),
+puis renseigner l'URL dans la fiche (Play Console → Fiche Play Store → Vidéo) ou par l'API
+(`listings.update`, champ `video`).
+
 ## Réponses données dans la Play Console (30 novembre 2026)
 
 Ces réponses doivent rester vraies : les revoir si l'application change (réseau, données,

@@ -73,7 +73,7 @@
 <script>
   const S = JSON.parse(decodeURIComponent(location.hash.slice(1)));
   document.body.className = 'k-' + S.kind;
-  const [W, H] = { phone: [360, 640], feature: [1024, 500], banner: [1280, 640] }[S.kind];
+  const [W, H] = { phone: [360, 640], feature: [1024, 500], banner: [1280, 640], wide: [1280, 720] }[S.kind];
   Object.assign(document.documentElement.style, { width: W + 'px', height: H + 'px' });
   Object.assign(document.body.style, { width: W + 'px', height: H + 'px' });
 
@@ -94,7 +94,7 @@
   let html = '';
   if (S.bgOnly) {
     // Fond seul : PhotoCraft compose le reste (promo_craft.py).
-    html = trace(...{ phone: [118, 70, S.seed ?? 3], feature: [330, 120, 5], banner: [420, 140, 9] }[S.kind]);
+    html = trace(...{ phone: [118, 70, S.seed ?? 3], feature: [330, 120, 5], banner: [420, 140, 9], wide: [470, 150, 7] }[S.kind]);
   } else if (S.kind === 'phone') {
     html = trace(118, 70, S.seed ?? 3) + `<header><h1>${S.title}</h1><p class="sub">${S.sub}</p></header>` + phone(S.shot)
       + (S.sticker ? `<div class="sticker" style="${S.stickerAt ?? 'right:18px;top:150px'}">${S.sticker}</div>` : '');

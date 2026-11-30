@@ -19,19 +19,39 @@ votent, parient, et on compte les points. Voix et image restent sur l'appareil.
 
 ---
 
+## Le film
+
+<p align="center">
+<a href="https://github.com/barracudapps/YouLiar/blob/master/docs/promo/video/youliar-horizontal.mp4"><img src="docs/promo/video/poster-horizontal.jpg" width="560" alt="Film publicitaire YouLiar, format horizontal (32 s)"></a>
+<a href="https://github.com/barracudapps/YouLiar/blob/master/docs/promo/video/youliar-vertical.mp4"><img src="docs/promo/video/poster-vertical.jpg" width="176" alt="Film publicitaire YouLiar, format vertical (32 s)"></a>
+</p>
+
+<p align="center">
+▶️ <a href="https://github.com/barracudapps/YouLiar/blob/master/docs/promo/video/youliar-horizontal.mp4">Format horizontal 16:9</a> (YouTube, site) ·
+▶️ <a href="https://github.com/barracudapps/YouLiar/blob/master/docs/promo/video/youliar-vertical.mp4">Format vertical 9:16</a> (Reels, TikTok, Shorts, Stories) — 32 s, avec son
+</p>
+
+Le film entier est fait avec les [Craft Apps d'ArtCraft](https://getartcraft.com/apps), en
+open source : rushes de la vraie interface, musique composée note par note dans
+**SoundCraft**, cadre du téléphone et logo dans **PhotoCraft**, montage, titres animés et
+export dans **FilmCraft** (`./scripts/ad/build.sh`).
+
+---
+
 ## Sommaire
 
-1. [Pourquoi YouLiar ?](#pourquoi-youliar-)
-2. [Galerie](#galerie)
-3. [Installation](#installation)
-4. [Une manche en images](#une-manche-en-images)
-5. [Deux modes : Jeu et Libre](#deux-modes--jeu-et-libre)
-6. [Histoires](#histoires)
-7. [Jouer à plusieurs](#jouer-à-plusieurs)
-8. [Ce que mesure la machine](#ce-que-mesure-la-machine)
-9. [Sécurité et vie privée](#sécurité-et-vie-privée)
-10. [Mises à jour](#mises-à-jour)
-11. [Développement](#développement)
+1. [Le film](#le-film)
+2. [Pourquoi YouLiar ?](#pourquoi-youliar-)
+3. [Galerie](#galerie)
+4. [Installation](#installation)
+5. [Une manche en images](#une-manche-en-images)
+6. [Deux modes : Jeu et Libre](#deux-modes--jeu-et-libre)
+7. [Histoires](#histoires)
+8. [Jouer à plusieurs](#jouer-à-plusieurs)
+9. [Ce que mesure la machine](#ce-que-mesure-la-machine)
+10. [Sécurité et vie privée](#sécurité-et-vie-privée)
+11. [Mises à jour](#mises-à-jour)
+12. [Développement](#développement)
 
 ---
 
@@ -299,6 +319,11 @@ interface crée un joueur, rejoint, recharge la page et analyse une voix de synt
 dans `src-tauri/gen/android` ; fiche et réponses de la console Google Play dans
 [store/README.md](store/README.md). iOS : `npx tauri ios init && npx tauri ios dev` (Xcode),
 textes d'autorisation dans `src-tauri/Info.plist`.
+
+**Film publicitaire** : `./scripts/ad/build.sh` filme l'interface, compose la musique
+(SoundCraft), dessine le cadre et le logo (PhotoCraft), monte et exporte les deux formats
+(FilmCraft) dans `docs/promo/video/`. Les projets restent dans `store/promo/video/projet`
+(non versionné) pour retoucher le film dans les apps.
 
 **Captures** : `./scripts/docs/readme.sh` régénère les images et GIF de ce README, puis
 `./scripts/store/promo.sh` compose les visuels promotionnels (captures légendées et bannière

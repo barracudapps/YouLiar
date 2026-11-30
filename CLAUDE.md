@@ -40,6 +40,11 @@ anglais ; commentaires et textes d'interface en français.
   régénérés par `scripts/docs/readme.sh` (Chrome sans interface + ffmpeg, vraies vues du
   moteur via `examples/store_views.rs`, maquette `scripts/store/mock.js`). Après un
   changement visible : `readme.sh`, `promo.sh`, puis `play_listing.py`.
+- `scripts/ad/` — film publicitaire 32 s (vertical et horizontal) : `build.sh` enchaîne
+  `footage.js` (rushes filmés par screencast Chrome), `music.py` (SoundCraft), `frame.py`
+  (cadre et logo, PhotoCraft), `edit.py` (montage FilmCraft via MCP, `craftmcp.py`). Sorties
+  dans `docs/promo/video/` (MP4 et vignettes du README) ; projets rouvrables dans
+  `store/promo/video/projet` (non versionné).
 - `ui/` — `app.js` (écrans), `web-shim.js` (émule `window.__TAURI__` dans le navigateur :
   wasm + localStorage + WebSocket, reprise après rechargement via sessionStorage),
   `media.js`, `fx.js`, `light.js`, `edge.html`, `style.css` (tailles en `rem` : le réglage
