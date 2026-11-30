@@ -4,9 +4,9 @@ Application **YouLiar : jeu de mensonges**, paquet `com.barracudapps.youliar`, c
 développeur organisation « Pierre Lamotte - Barracud'Apps » (Play Console, compte Google
 barracudapps@gmail.com, `/u/1/` dans les URL quand plusieurs comptes sont connectés).
 
-Prérequis des visuels : PhotoCraft CLI (release `photocraft-cli-…-macos-universal.zip` de
-https://github.com/storytold/photocraft, installée dans `~/.local/opt/photocraft-cli` avec
-un lien `~/.local/bin/photocraft-cli`) ; l'app PhotoCraft (/Applications) ouvre les .psd.
+Prérequis des visuels : l'app PhotoCraft (https://github.com/storytold/photocraft, ou via
+ArtCraft Launcher) dans /Applications ; son CLI `photocraft-cli` (dans
+`PhotoCraft.app/Contents/MacOS`) doit être dans le PATH (lien dans `/usr/local/bin`).
 
 ## Contenu de ce dossier
 

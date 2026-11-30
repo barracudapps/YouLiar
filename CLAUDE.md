@@ -33,8 +33,8 @@ anglais ; commentaires et textes d'interface en français.
   (captures légendées, bannière, bandeau du README `docs/promo/`) composés dans
   PhotoCraft (ArtCraft, `photocraft-cli serve` piloté par `scripts/store/promo_craft.py`)
   par `scripts/store/promo.sh` depuis `docs/screenshots`, envoyés sur la fiche par
-  `scripts/store/play_listing.py`. PhotoCraft et DesignCraft sont installés (apps dans
-  /Applications, CLI dans `~/.local/bin`) ; le CLI n'écrit que dans le dossier de travail et
+  `scripts/store/play_listing.py`. Outils ArtCraft installés (apps, CLI, MCP) : voir
+  `~/.claude/CLAUDE.md` ; le CLI n'écrit que dans le dossier de travail et
   ne dessine pas les emojis (rendus en images par Chrome). `PRIVACY.md` : politique publiée.
 - `docs/screenshots/` — captures et GIF du README (visite, révélation, polygraphe),
   régénérés par `scripts/docs/readme.sh` (Chrome sans interface + ffmpeg, vraies vues du
