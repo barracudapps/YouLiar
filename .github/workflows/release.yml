@@ -4,12 +4,13 @@
 #    release brouillon dont le texte est la section du CHANGELOG.
 # 2. `desktop` compile macOS (universel), Windows et Linux ; tauri-action signe les paquets de
 #    mise à jour (clé minisign) et complète latest.json, lu par les apps installées.
-# 3. `android` compile l'APK signé et l'ajoute à la release.
+# 3. `android` compile l'App Bundle (AAB) signé et l'envoie à Google Play.
 # 4. `publish` rend la release publique une fois les versions ordinateur prêtes : c'est
 #    à ce moment que les apps installées voient la mise à jour.
 #
 # Secrets requis : TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD,
-# ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD (voir CONTRIBUTING.md).
+# ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, PLAY_SERVICE_ACCOUNT_JSON
+# (voir CONTRIBUTING.md). Variable facultative PLAY_TRACK (production par défaut).
 name: Release
 
 on:
@@ -21,7 +22,7 @@ on:
         description: Tag existant à recompiler (ex. v0.11.0)
         required: true
       android_only:
-        description: Ne recompiler que l'APK Android (release déjà publiée)
+        description: Ne recompiler que l'AAB Android (release déjà publiée)
         type: boolean
         default: false
 
@@ -57,14 +58,7 @@ jobs:
           check Cargo.toml "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
           echo "version=$v" >> "$GITHUB_OUTPUT"
       - name: Notes de version (CHANGELOG)
-        run: |
-          v="${TAG#v}"
-          awk -v v="$v" '
-            /^## \[/ { if (on) exit; if (index($0, "[" v "]")) { on = 1; next } }
-            on { print }
-          ' CHANGELOG.md > notes.md
-          [ -s notes.md ] || echo "YouLiar $v" > notes.md
-          cat notes.md
+        run: scripts/release/notes.sh "${TAG#v}" | tee notes.md
       - name: Créer la release brouillon
         id: release
         env:
@@ -136,6 +130,9 @@ jobs:
   android:
     needs: prepare
     runs-on: ubuntu-latest
+    env:
+      # Les secrets ne sont pas lisibles dans `if:` : on n'en expose que la présence.
+      HAS_PLAY_ACCOUNT: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -174,16 +171,36 @@ jobs:
           dir=src-tauri/gen/android
           echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/youliar.jks"
           printf 'storeFile=%s\npassword=%s\nkeyAlias=youliar\n' "$RUNNER_TEMP/youliar.jks" "$PASSWORD" > "$dir/keystore.properties"
-      - run: npx tauri android build --apk
-      - name: Joindre l'APK à la release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.prepare.outputs.version }}
+      # Google Play n'accepte que des App Bundles (AAB) ; il en tire les APK de chaque
+      # appareil et les signe avec la clé de l'application (Play App Signing). Notre
+      # keystore sert de clé d'importation : Google refuse un AAB signé autrement.
+      - run: npx tauri android build --aab
+      - name: Localiser l'AAB
+        id: aab
         run: |
-          apk=$(find src-tauri/gen/android/app/build/outputs/apk -name '*-release.apk' | head -1)
-          [ -n "$apk" ] || { echo "::error::APK introuvable"; exit 1; }
-          cp "$apk" "YouLiar_${VERSION}_android.apk"
-          gh release upload "$TAG" "YouLiar_${VERSION}_android.apk" --clobber
+          aab=$(find src-tauri/gen/android/app/build/outputs/bundle -name '*-release.aab' | head -1)
+          [ -n "$aab" ] || { echo "::error::AAB introuvable"; exit 1; }
+          echo "path=$aab" >> "$GITHUB_OUTPUT"
+          mkdir -p whatsnew
+          scripts/release/notes.sh "${TAG#v}" --play | tee whatsnew/whatsnew-fr-FR
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youliar-${{ needs.prepare.outputs.version }}-aab
+          path: ${{ steps.aab.outputs.path }}
+          retention-days: 90
+      # Envoi en production : visible des joueurs après l'examen de Google (quelques heures
+      # à quelques jours) ; le Play Store met ensuite les téléphones à jour lui-même.
+      - name: Publier sur Google Play
+        if: ${{ env.HAS_PLAY_ACCOUNT == 'true' }}
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.barracudapps.youliar
+          releaseFiles: ${{ steps.aab.outputs.path }}
+          releaseName: ${{ needs.prepare.outputs.version }}
+          track: ${{ vars.PLAY_TRACK || 'production' }}
+          status: completed
+          whatsNewDirectory: whatsnew
 
   publish:
     needs: [prepare, desktop]
