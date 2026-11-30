@@ -158,6 +158,17 @@ fn themes_list() -> &'static [youliar_core::themes::Theme] {
     youliar_core::themes::themes()
 }
 
+/// Politique de confidentialité publiée avec le code (exigée par Google Play dans l'app).
+const PRIVACY_URL: &str = "https://github.com/barracudapps/YouLiar/blob/master/PRIVACY.md";
+
+/// Ouvre la politique dans le navigateur du système. L'adresse est fixée ici : l'interface
+/// n'obtient pas le droit d'ouvrir n'importe quel lien.
+#[tauri::command]
+fn open_privacy_policy(app: AppHandle) -> Result<(), String> {
+    use tauri_plugin_opener::OpenerExt;
+    app.opener().open_url(PRIVACY_URL, None::<&str>).map_err(|e| e.to_string())
+}
+
 #[tauri::command]
 fn app_version() -> &'static str {
     env!("CARGO_PKG_VERSION")
@@ -428,7 +439,7 @@ fn discovery_stop(state: State<AppState>) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let builder = tauri::Builder::default();
+    let builder = tauri::Builder::default().plugin(tauri_plugin_opener::init());
     #[cfg(desktop)]
     let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
     builder
@@ -469,6 +480,7 @@ pub fn run() {
             profile_update,
             wipe_data,
             app_version,
+            open_privacy_policy,
             update::update_check,
             update::update_install,
             themes_list,

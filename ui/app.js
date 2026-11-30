@@ -23,6 +23,7 @@ const badge = document.getElementById('session-badge');
 const muteBtn = document.getElementById('mute');
 
 const AVATARS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐯', '🐵', '🐧', '🦉', '🐲', '👽', '🤖', '👻', '🎃', '🌵'];
+const PRIVACY_URL = 'https://github.com/barracudapps/YouLiar/blob/master/PRIVACY.md';
 const PACKS = { soft: '🍬 Léger', party: '🎉 Soirée', deep: '🌊 Profond', mix: '🎲 Mélange' };
 
 const media = new Media();
@@ -515,6 +516,7 @@ SCREENS.settings = () => {
     <section class="card"><h3>Confidentialité</h3>
       <p class="small">Tes profils (empreinte vocale, pouls de repos, réponses apprises) restent <b>uniquement sur cet appareil</b>. Ni la voix ni l'image ne sont enregistrées ou envoyées.</p>
       <button class="ghost danger" id="wipe">🗑 Effacer toutes mes données</button>
+      <button class="ghost" id="privacy">📄 Politique de confidentialité</button>
     </section>
     ${WEB || ANDROID ? '' : `<div id="update-slot"></div>
     <p class="center"><button class="ghost" id="update-check">🔄 Rechercher une mise à jour</button></p>`}
@@ -541,6 +543,9 @@ SCREENS.settings = () => {
     $('#rate').oninput = () => { setPref('rate', $('#rate').value); $('#ratev').textContent = Number($('#rate').value).toFixed(1) + '×'; };
     $('#testv').onclick = () => speak('As-tu déjà menti à une machine ?');
   }
+  $('#privacy').onclick = () => (WEB
+    ? window.open(PRIVACY_URL, '_blank', 'noopener')
+    : call('open_privacy_policy').catch(() => {}));
   let armed = 0;
   $('#wipe').onclick = async () => {
     if (Date.now() - armed > 3000) { armed = Date.now(); return toast('Appuie encore pour tout effacer : profils et calibrages seront perdus.', true); }
