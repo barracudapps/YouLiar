@@ -119,7 +119,9 @@ L'identifiant de signature fixe garde les autorisations micro/caméra entre deux
    vert et étape « Publier sur Google Play » passée (sinon AAB dans les artefacts du run,
    envoi manuel avec `scripts/release/play_upload.py`). Chaque envoi Play exige un
    `versionCode` nouveau (déduit de la version) : jamais deux envois du même tag.
-   Après un changement visible de l'UI : `readme.sh`, `promo.sh`, `play_listing.py`.
+   Après un changement visible de l'UI : `scripts/docs/readme.sh`, `scripts/store/promo.sh`,
+   `scripts/store/play_listing.py` (venv avec google-api-python-client et google-auth, à
+   recréer : le bloc-notes est purgé), puis `scripts/ad/build.sh` (film) ; commiter les images.
 5. Installer sur ce Mac le build de la CI (`YouLiar_universal.app.tar.gz`, extrait dans un
    dossier vide du bloc-notes), ou laisser l'app installée se mettre à jour via son bandeau.
 
@@ -142,10 +144,15 @@ ne jamais les régénérer (les apps installées refuseraient les mises à jour)
   ramenée dans le cadre puis restaurée.
 - Pas encore testé sur un vrai téléphone (avertissement de certificat iPhone notamment ;
   app Android jamais installée sur un appareil : à faire dès la mise en ligne sur Play).
-- Google Play : 0.12.1 envoyée à l'examen le 2026-11-30 (première version). Suivre l'état
-  dans la console (Publication → vue d'ensemble) ; un refus arrive par e-mail avec le motif.
-- Mise à jour réelle d'une version installée vers la suivante pas encore observée : à
-  vérifier à la 0.11.1 (bandeau sur l'accueil, installation, redémarrage).
+- Google Play : 0.12.1 envoyée à l'examen le 2026-11-30 (première version), puis fiche
+  remplacée le même jour (icône, bannière, 8 visuels promo). Suivre l'état dans la console
+  (Publication → vue d'ensemble) ; un refus arrive par e-mail avec le motif. Vidéo de la
+  fiche : seule une URL YouTube est acceptée (pas encore fournie par l'utilisateur).
+- Mise à jour réelle d'une version installée vers la suivante pas encore observée : ce Mac
+  a encore la 0.11.0 alors que la 0.12.1 est publiée ; l'utilisateur doit ouvrir l'app et
+  vérifier le bandeau, l'installation et le redémarrage.
+- Film publicitaire : jamais écouté (vérifié par spectrogramme et images) ; demander un
+  retour à l'utilisateur avant de le diffuser.
 - Mises à jour : en `cargo run`/debug, aucune vérification (`cfg!(debug_assertions)`) ; pour
   tester le bandeau, maquette UI avec un faux événement `update-available`
   (`{ version, notes, in_app }`).
@@ -156,3 +163,5 @@ Bluetooth, détection de visage, test sur téléphones réels, vérifier si l'Ed
 macOS explique un second halo signalé. iOS (compte Apple Developer payant requis),
 notarisation macOS et signature Windows (avertissement au premier lancement). Actions
 GitHub en Node 20 dépréciées (checkout@v4, setup-java@v4…) : passer aux versions récentes.
+Fichier LICENSE absent alors que le README et Cargo.toml annoncent MIT (proposé, non tranché).
+Aperçu social GitHub (`docs/promo/banner.png`) : réglage manuel Settings → Social preview.
