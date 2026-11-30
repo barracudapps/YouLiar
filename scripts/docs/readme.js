@@ -12,7 +12,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const read = (n) => JSON.parse(fs.readFileSync(path.join(views, n + '.json'), 'utf8'));
 const themes = read('themes');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+// Captures fixes en 3× (1080 × 1920, réutilisées par les visuels promo du Play Store),
+// GIF enregistrés en 2× puis réduits.
 const VIEWPORT = { width: 360, height: 640, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+const STILLS = { ...VIEWPORT, deviceScaleFactor: 3 };
 
 /** Vue « vue par un autre joueur » : le sujet n'est pas sur cet appareil (polygraphe). */
 function observed(name) {
@@ -54,7 +57,7 @@ async function open(browser, name) {
 const SHOTS = [
   ['home', 'home', 0], ['profiles', 'profiles', 0], ['lobby', 'lobby', 0], ['story', 'story', 0],
   ['asking', 'asking', 150], ['answering', 'answering', 0], ['voting', 'voting', 0], ['reveal', 'reveal', 0],
-  ['factors', 'reveal', 330], ['finished', 'finished', 0], ['awards', 'finished', 420], ['free', 'free', 0],
+  ['factors', 'reveal', 352], ['finished', 'finished', 0], ['awards', 'finished', 420], ['free', 'free', 0],
   ['free-reveal', 'free_reveal', 0], ['settings', 'settings', 0],
 ];
 
@@ -98,7 +101,7 @@ function gif(file, frames) {
 
   // 1. Captures fixes, animations coupées pour un rendu final stable.
   let browser = await puppeteer.launch({
-    executablePath: CHROME, headless: true, defaultViewport: VIEWPORT,
+    executablePath: CHROME, headless: true, defaultViewport: STILLS,
     args: ['--force-prefers-reduced-motion', '--hide-scrollbars'],
   });
   for (const [file, scene, scroll] of SHOTS) {

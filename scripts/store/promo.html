@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Visuels promotionnels (Play Store, README). Rendu par promo.js, qui passe la scène
+     dans l'ancre de l'URL : #{"kind":"phone"|"feature"|"banner", …}. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; overflow: hidden; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: #f1edf9;
+    background:
+      radial-gradient(520px 420px at 15% 8%, rgba(179, 107, 255, .42), transparent 70%),
+      radial-gradient(520px 520px at 95% 100%, rgba(255, 95, 162, .32), transparent 70%),
+      #0e0b16;
+    position: relative;
+  }
+  /* Trame de polygraphe en fond. */
+  body::before {
+    content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 75%);
+  }
+  .trace { position: absolute; left: 0; right: 0; opacity: .35; }
+  .phone {
+    position: absolute; border-radius: 34px; padding: 7px; background: #1b1528;
+    border: 1px solid #3a2f55;
+    box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 60px rgba(179,107,255,.28), inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .phone img { display: block; width: 100%; border-radius: 27px; }
+  .phone::after { /* encoche */
+    content: ""; position: absolute; top: 13px; left: 50%; width: 22%; height: 9px; transform: translateX(-50%);
+    background: #0b0812; border-radius: 9px;
+  }
+  h1 { margin: 0; font-weight: 800; letter-spacing: -.5px; line-height: 1.08; }
+  h1 em { font-style: normal; background: linear-gradient(135deg, #c98bff, #ff5fa2); -webkit-background-clip: text; color: transparent; }
+  .sub { color: #cfc5e4; margin: 0; }
+  .brand { font-weight: 800; letter-spacing: -1px; }
+  .brand span { color: #ff5fa2; }
+  .sticker {
+    position: absolute; padding: 7px 12px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    background: linear-gradient(135deg, #b36bff, #ff5fa2); box-shadow: 0 10px 26px rgba(255,95,162,.4);
+    transform: rotate(-6deg); white-space: nowrap;
+  }
+  .tags { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tags b { font-weight: 600; padding: 7px 14px; border-radius: 999px; background: rgba(30,24,48,.85); border: 1px solid #2f2747; }
+
+  /* Capture de téléphone 9:16 (360 × 640 en px CSS, rendu 3×). */
+  .k-phone header { position: absolute; top: 34px; left: 24px; right: 24px; text-align: center; z-index: 2; }
+  .k-phone h1 { font-size: 30px; }
+  .k-phone .sub { margin-top: 10px; font-size: 15px; line-height: 1.35; }
+  .k-phone .phone { width: 252px; left: 54px; top: 162px; }
+  .k-phone .sticker { z-index: 3; }
+
+  /* Bannière Play Store 1024 × 500. */
+  .k-feature .left { position: absolute; left: 64px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; z-index: 2; }
+  .k-feature .icon { width: 120px; height: 120px; filter: drop-shadow(0 14px 30px rgba(179,107,255,.45)); margin-bottom: 14px; }
+  .k-feature .brand { font-size: 76px; line-height: 1; }
+  .k-feature .sub { font-size: 30px; margin-top: 10px; }
+  .k-feature .tags { margin-top: 22px; }
+  .k-feature .tags b { font-size: 19px; }
+  .k-feature .phone { width: 190px; }
+
+  /* Bandeau README 1280 × 640 (aussi aperçu social GitHub). */
+  .k-banner .left { position: absolute; left: 80px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; z-index: 2; }
+  .k-banner .icon { width: 110px; height: 110px; filter: drop-shadow(0 14px 30px rgba(179,107,255,.45)); margin-bottom: 16px; }
+  .k-banner .brand { font-size: 92px; line-height: 1; }
+  .k-banner .sub { font-size: 32px; margin-top: 12px; line-height: 1.25; }
+  .k-banner .tags { margin-top: 26px; }
+  .k-banner .tags b { font-size: 20px; }
+  .k-banner .phone { width: 230px; }
+</style></head>
+<body>
+<script>
+  const S = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+  document.body.className = 'k-' + S.kind;
+  const [W, H] = { phone: [360, 640], feature: [1024, 500], banner: [1280, 640] }[S.kind];
+  Object.assign(document.documentElement.style, { width: W + 'px', height: H + 'px' });
+  Object.assign(document.body.style, { width: W + 'px', height: H + 'px' });
+
+  // Tracé de polygraphe déterministe, en fond.
+  const trace = (top, h, seed) => {
+    let x = seed, pts = [];
+    const rnd = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+    for (let i = 0; i <= W; i += 4) {
+      const burst = Math.max(0, Math.sin(i / 37 + seed) * Math.sin(i / 11));
+      pts.push(`${i},${(h / 2 + (rnd() - .5) * h * (0.08 + burst * .9)).toFixed(1)}`);
+    }
+    return `<svg class="trace" style="top:${top}px" width="${W}" height="${h}"><polyline points="${pts.join(' ')}" fill="none" stroke="#ff5fa2" stroke-width="1.5"/></svg>`;
+  };
+  const phone = (src, style) => `<div class="phone" style="${style ?? ''}"><img src="${src}" alt=""></div>`;
+  const brand = '<div class="brand">You<span>Liar</span></div>';
+  const tags = (list) => `<div class="tags">${list.map((t) => `<b>${t}</b>`).join('')}</div>`;
+
+  let html = '';
+  if (S.kind === 'phone') {
+    html = trace(118, 70, S.seed ?? 3) + `<header><h1>${S.title}</h1><p class="sub">${S.sub}</p></header>` + phone(S.shot)
+      + (S.sticker ? `<div class="sticker" style="${S.stickerAt ?? 'right:18px;top:150px'}">${S.sticker}</div>` : '');
+  } else if (S.kind === 'feature') {
+    html = trace(330, 120, 5) + `<div class="left"><img class="icon" src="${S.icon}" alt="">${brand}
+        <p class="sub">Le détecteur de mensonges de soirée</p>${tags(['🎙️ Voix', '❤️ Pouls', '🎉 Entre amis'])}</div>`
+      + phone(S.shots[0], 'left:610px;top:96px;transform:rotate(-8deg)')
+      + phone(S.shots[1], 'left:790px;top:40px;transform:rotate(6deg)');
+  } else {
+    html = trace(420, 140, 9) + `<div class="left"><img class="icon" src="${S.icon}" alt="">${brand}
+        <p class="sub">Le détecteur de mensonges<br>de soirée</p>${tags(['🎙️ Voix analysée sur l\'appareil', '🕵️ 5 histoires', '👥 2 à 12 joueurs'])}</div>`
+      + phone(S.shots[0], 'left:660px;top:150px;transform:rotate(-9deg)')
+      + phone(S.shots[2], 'left:1000px;top:150px;transform:rotate(9deg)')
+      + phone(S.shots[1], 'left:830px;top:70px;z-index:2');
+  }
+  document.body.insertAdjacentHTML('beforeend', html);
+</script>
+</body></html>

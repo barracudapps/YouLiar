@@ -29,12 +29,14 @@ anglais ; commentaires et textes d'interface en français.
   publication → les apps de bureau se mettent à jour ; l'AAB Android part sur Google Play
   (production, examen de Google), Play met lui-même les téléphones à jour.
 - `store/` — fiche Google Play (textes fr-FR, icône, bannière, 8 captures) et `README.md` :
-  identifiants de la console, réponses aux déclarations, compte de service. Captures et
-  visuels régénérés par `scripts/store/shots.sh` et `graphics.sh` (vraies vues du moteur
-  via `crates/youliar-core/examples/store_views.rs`). `PRIVACY.md` : politique publiée.
+  identifiants de la console, réponses aux déclarations, compte de service. Visuels promo
+  (captures légendées, bannière, bandeau du README `docs/promo/`) rendus par
+  `scripts/store/promo.sh` depuis `docs/screenshots`, envoyés sur la fiche par
+  `scripts/store/play_listing.py`. `PRIVACY.md` : politique publiée.
 - `docs/screenshots/` — captures et GIF du README (visite, révélation, polygraphe),
-  régénérés par `scripts/docs/readme.sh` (Chrome sans interface + ffmpeg, mêmes vues du
-  moteur et même maquette `scripts/store/mock.js`). À relancer après un changement visible.
+  régénérés par `scripts/docs/readme.sh` (Chrome sans interface + ffmpeg, vraies vues du
+  moteur via `examples/store_views.rs`, maquette `scripts/store/mock.js`). Après un
+  changement visible : `readme.sh`, `promo.sh`, puis `play_listing.py`.
 - `ui/` — `app.js` (écrans), `web-shim.js` (émule `window.__TAURI__` dans le navigateur :
   wasm + localStorage + WebSocket, reprise après rechargement via sessionStorage),
   `media.js`, `fx.js`, `light.js`, `edge.html`, `style.css` (tailles en `rem` : le réglage
@@ -109,7 +111,7 @@ L'identifiant de signature fixe garde les autorisations micro/caméra entre deux
    vert et étape « Publier sur Google Play » passée (sinon AAB dans les artefacts du run,
    envoi manuel avec `scripts/release/play_upload.py`). Chaque envoi Play exige un
    `versionCode` nouveau (déduit de la version) : jamais deux envois du même tag.
-   Après un changement visible de l'UI : régénérer les captures et les remplacer sur Play.
+   Après un changement visible de l'UI : `readme.sh`, `promo.sh`, `play_listing.py`.
 5. Installer sur ce Mac le build de la CI (`YouLiar_universal.app.tar.gz`, extrait dans un
    dossier vide du bloc-notes), ou laisser l'app installée se mettre à jour via son bandeau.
 

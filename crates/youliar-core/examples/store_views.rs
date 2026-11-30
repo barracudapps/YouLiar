@@ -1,7 +1,7 @@
 //! Joue une partie scénarisée et écrit les vues de chaque étape en JSON.
-//! Sert aux captures d'écran du Play Store (`scripts/store/shots.sh`) et du README
-//! (`scripts/docs/readme.sh`) : les écrans
-//! montrent ainsi de vraies vues produites par le moteur, pas des maquettes à la main.
+//! Sert aux captures du README (`scripts/docs/readme.sh`), réutilisées par les visuels du
+//! Play Store (`scripts/store/promo.sh`) : les écrans montrent ainsi de vraies vues
+//! produites par le moteur, pas des maquettes à la main.
 //!
 //! `cargo run -p youliar-core --example store_views -- <dossier>`
 

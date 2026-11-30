@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/promo/banner.png" alt="YouLiar, le détecteur de mensonges de soirée"></p>
+
 # YouLiar 🕵️
 
 **Le détecteur de mensonges de soirée** : chacun calibre sa voix (et sa caméra s'il le veut),
@@ -20,15 +22,16 @@ votent, parient, et on compte les points. Voix et image restent sur l'appareil.
 ## Sommaire
 
 1. [Pourquoi YouLiar ?](#pourquoi-youliar-)
-2. [Installation](#installation)
-3. [Une manche en images](#une-manche-en-images)
-4. [Deux modes : Jeu et Libre](#deux-modes--jeu-et-libre)
-5. [Histoires](#histoires)
-6. [Jouer à plusieurs](#jouer-à-plusieurs)
-7. [Ce que mesure la machine](#ce-que-mesure-la-machine)
-8. [Sécurité et vie privée](#sécurité-et-vie-privée)
-9. [Mises à jour](#mises-à-jour)
-10. [Développement](#développement)
+2. [Galerie](#galerie)
+3. [Installation](#installation)
+4. [Une manche en images](#une-manche-en-images)
+5. [Deux modes : Jeu et Libre](#deux-modes--jeu-et-libre)
+6. [Histoires](#histoires)
+7. [Jouer à plusieurs](#jouer-à-plusieurs)
+8. [Ce que mesure la machine](#ce-que-mesure-la-machine)
+9. [Sécurité et vie privée](#sécurité-et-vie-privée)
+10. [Mises à jour](#mises-à-jour)
+11. [Développement](#développement)
 
 ---
 
@@ -42,6 +45,23 @@ votent, parient, et on compte les points. Voix et image restent sur l'appareil.
 | Une machine qui ne se fait pas berner par le premier venu | Un **profil par joueur** : sa voix habituelle, son temps de réponse, son pouls de repos. La machine compare chacun à lui-même et **apprend** à chaque réponse révélée. |
 | Jouer à 2 comme à 10, avec ce qu'on a sous la main | Sur **un seul appareil** qu'on se passe, ou **chacun le sien** sur le même Wi-Fi, même sans installer (navigateur + QR code). |
 | Ne pas confier sa voix à un serveur | Tout est analysé **sur l'appareil**, puis oublié. Aucun compte, aucune publicité, aucun envoi à l'éditeur. |
+
+---
+
+## Galerie
+
+Les visuels de la fiche [Google Play](https://play.google.com/store/apps/details?id=com.barracudapps.youliar) :
+
+<p>
+<img src="docs/promo/phone/1-revelation.png" width="190" alt="Mensonge ou vérité ? La machine tranche">
+<img src="docs/promo/phone/2-polygraphe.png" width="190" alt="Le polygraphe en direct">
+<img src="docs/promo/phone/3-vote.png" width="190" alt="Votez, pariez, marquez des points">
+<img src="docs/promo/phone/4-indices.png" width="190" alt="Elle sait ce qui t'a trahi">
+<img src="docs/promo/phone/5-histoires.png" width="190" alt="5 histoires à jouer entre amis">
+<img src="docs/promo/phone/6-calibrage.png" width="190" alt="Une machine calibrée sur ta voix">
+<img src="docs/promo/phone/7-libre.png" width="190" alt="Mode libre : pose ta question">
+<img src="docs/promo/phone/8-podium.png" width="190" alt="Podium, trophées et revanche">
+</p>
 
 ---
 
@@ -280,8 +300,9 @@ dans `src-tauri/gen/android` ; fiche et réponses de la console Google Play dans
 [store/README.md](store/README.md). iOS : `npx tauri ios init && npx tauri ios dev` (Xcode),
 textes d'autorisation dans `src-tauri/Info.plist`.
 
-**Captures** : `./scripts/docs/readme.sh` régénère les images et GIF de ce README, et
-`./scripts/store/shots.sh` celles du Play Store. Les écrans sont la vraie interface,
+**Captures** : `./scripts/docs/readme.sh` régénère les images et GIF de ce README, puis
+`./scripts/store/promo.sh` les visuels promotionnels (captures légendées et bannière du
+Play Store, bandeau ci-dessus) et `scripts/store/play_listing.py` les envoie sur la fiche. Les écrans sont la vraie interface,
 alimentée par des vues produites par le moteur (`examples/store_views.rs`), pas des
 maquettes dessinées à la main.
 

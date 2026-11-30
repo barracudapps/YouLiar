@@ -11,13 +11,16 @@ barracudapps@gmail.com, `/u/1/` dans les URL quand plusieurs comptes sont connec
 | `listing/fr-FR/title.txt` | nom (≤ 30 caractères) | à la main |
 | `listing/fr-FR/short_description.txt` | description courte (≤ 80) | à la main |
 | `listing/fr-FR/full_description.txt` | description complète (≤ 4000) | à la main |
-| `graphics/icon-512.png` | icône 512 × 512 | `scripts/store/graphics.sh` |
-| `graphics/feature-1024x500.jpg` | bannière (sans transparence) | `scripts/store/graphics.sh` |
-| `screenshots/phone/*.png` | 8 captures 1080 × 1920, dans l'ordre de la fiche | `scripts/store/shots.sh` |
+| `graphics/icon-512.png` | icône 512 × 512 | `scripts/store/promo.sh` |
+| `graphics/feature-1024x500.jpg` | bannière (sans transparence) | `scripts/store/promo.sh` |
+| `screenshots/phone/*.png` | 8 visuels promo 1080 × 1920 (capture légendée dans un téléphone), dans l'ordre de la fiche | `scripts/store/promo.sh` |
 
 Les captures viennent de la vraie interface (`ui/`) et de vraies vues de partie produites par
-le moteur (`crates/youliar-core/examples/store_views.rs`). Après un changement visible de
-l'interface, les régénérer puis les remplacer dans la fiche (Play Console → Fiche Play Store).
+le moteur (`crates/youliar-core/examples/store_views.rs`), mises en page par
+`scripts/store/promo.html` (titres, cadre de téléphone, bannière, bandeau du README). Après
+un changement visible de l'interface : `scripts/docs/readme.sh`, `scripts/store/promo.sh`,
+puis `scripts/store/play_listing.py` remplace icône, bannière et captures de la fiche fr-FR
+(le compte de service doit avoir le droit « Gérer la présence sur le Play Store »).
 
 ## Réponses données dans la Play Console (30 novembre 2026)
 
