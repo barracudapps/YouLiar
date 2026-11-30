@@ -301,8 +301,10 @@ dans `src-tauri/gen/android` ; fiche et réponses de la console Google Play dans
 textes d'autorisation dans `src-tauri/Info.plist`.
 
 **Captures** : `./scripts/docs/readme.sh` régénère les images et GIF de ce README, puis
-`./scripts/store/promo.sh` les visuels promotionnels (captures légendées et bannière du
-Play Store, bandeau ci-dessus) et `scripts/store/play_listing.py` les envoie sur la fiche. Les écrans sont la vraie interface,
+`./scripts/store/promo.sh` compose les visuels promotionnels (captures légendées et bannière
+du Play Store, bandeau ci-dessus) en documents à calques dans
+[PhotoCraft](https://github.com/storytold/photocraft) (ArtCraft), et
+`scripts/store/play_listing.py` les envoie sur la fiche. Les écrans sont la vraie interface,
 alimentée par des vues produites par le moteur (`examples/store_views.rs`), pas des
 maquettes dessinées à la main.
 

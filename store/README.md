@@ -4,6 +4,10 @@ Application **YouLiar : jeu de mensonges**, paquet `com.barracudapps.youliar`, c
 développeur organisation « Pierre Lamotte - Barracud'Apps » (Play Console, compte Google
 barracudapps@gmail.com, `/u/1/` dans les URL quand plusieurs comptes sont connectés).
 
+Prérequis des visuels : PhotoCraft CLI (release `photocraft-cli-…-macos-universal.zip` de
+https://github.com/storytold/photocraft, installée dans `~/.local/opt/photocraft-cli` avec
+un lien `~/.local/bin/photocraft-cli`) ; l'app PhotoCraft (/Applications) ouvre les .psd.
+
 ## Contenu de ce dossier
 
 | Chemin | Usage | Régénérer |
@@ -16,8 +20,11 @@ barracudapps@gmail.com, `/u/1/` dans les URL quand plusieurs comptes sont connec
 | `screenshots/phone/*.png` | 8 visuels promo 1080 × 1920 (capture légendée dans un téléphone), dans l'ordre de la fiche | `scripts/store/promo.sh` |
 
 Les captures viennent de la vraie interface (`ui/`) et de vraies vues de partie produites par
-le moteur (`crates/youliar-core/examples/store_views.rs`), mises en page par
-`scripts/store/promo.html` (titres, cadre de téléphone, bannière, bandeau du README). Après
+le moteur (`crates/youliar-core/examples/store_views.rs`), composées dans
+**PhotoCraft** (ArtCraft, CLI sans interface) par `scripts/store/promo_craft.py` : fond rendu
+par Chrome (`promo.html`), téléphone vectoriel avec ombre et lueur, capture en objet
+dynamique détourée par l'écran, titres et pastilles en calques modifiables. Les documents à
+calques sont copiés dans `store/promo/*.psd` (non versionnés) pour retoucher à la main. Après
 un changement visible de l'interface : `scripts/docs/readme.sh`, `scripts/store/promo.sh`,
 puis `scripts/store/play_listing.py` remplace icône, bannière et captures de la fiche fr-FR
 (le compte de service doit avoir le droit « Gérer la présence sur le Play Store »).

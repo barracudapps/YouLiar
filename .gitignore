@@ -3,3 +3,6 @@ node_modules
 src-tauri/gen/schemas
 .DS_Store
 ui/web/
+
+# Documents PhotoCraft à calques des visuels promo (~5 Mo chacun), régénérés par scripts/store/promo.sh
+/store/promo/

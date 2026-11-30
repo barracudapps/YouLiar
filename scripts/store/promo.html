@@ -92,7 +92,10 @@
   const tags = (list) => `<div class="tags">${list.map((t) => `<b>${t}</b>`).join('')}</div>`;
 
   let html = '';
-  if (S.kind === 'phone') {
+  if (S.bgOnly) {
+    // Fond seul : PhotoCraft compose le reste (promo_craft.py).
+    html = trace(...{ phone: [118, 70, S.seed ?? 3], feature: [330, 120, 5], banner: [420, 140, 9] }[S.kind]);
+  } else if (S.kind === 'phone') {
     html = trace(118, 70, S.seed ?? 3) + `<header><h1>${S.title}</h1><p class="sub">${S.sub}</p></header>` + phone(S.shot)
       + (S.sticker ? `<div class="sticker" style="${S.stickerAt ?? 'right:18px;top:150px'}">${S.sticker}</div>` : '');
   } else if (S.kind === 'feature') {

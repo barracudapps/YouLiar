@@ -30,9 +30,12 @@ anglais ; commentaires et textes d'interface en français.
   (production, examen de Google), Play met lui-même les téléphones à jour.
 - `store/` — fiche Google Play (textes fr-FR, icône, bannière, 8 captures) et `README.md` :
   identifiants de la console, réponses aux déclarations, compte de service. Visuels promo
-  (captures légendées, bannière, bandeau du README `docs/promo/`) rendus par
-  `scripts/store/promo.sh` depuis `docs/screenshots`, envoyés sur la fiche par
-  `scripts/store/play_listing.py`. `PRIVACY.md` : politique publiée.
+  (captures légendées, bannière, bandeau du README `docs/promo/`) composés dans
+  PhotoCraft (ArtCraft, `photocraft-cli serve` piloté par `scripts/store/promo_craft.py`)
+  par `scripts/store/promo.sh` depuis `docs/screenshots`, envoyés sur la fiche par
+  `scripts/store/play_listing.py`. PhotoCraft et DesignCraft sont installés (apps dans
+  /Applications, CLI dans `~/.local/bin`) ; le CLI n'écrit que dans le dossier de travail et
+  ne dessine pas les emojis (rendus en images par Chrome). `PRIVACY.md` : politique publiée.
 - `docs/screenshots/` — captures et GIF du README (visite, révélation, polygraphe),
   régénérés par `scripts/docs/readme.sh` (Chrome sans interface + ffmpeg, vraies vues du
   moteur via `examples/store_views.rs`, maquette `scripts/store/mock.js`). Après un
