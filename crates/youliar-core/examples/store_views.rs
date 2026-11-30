@@ -1,5 +1,6 @@
 //! Joue une partie scénarisée et écrit les vues de chaque étape en JSON.
-//! Sert aux captures d'écran du Play Store (`scripts/store/shots.sh`) : les écrans
+//! Sert aux captures d'écran du Play Store (`scripts/store/shots.sh`) et du README
+//! (`scripts/docs/readme.sh`) : les écrans
 //! montrent ainsi de vraies vues produites par le moteur, pas des maquettes à la main.
 //!
 //! `cargo run -p youliar-core --example store_views -- <dossier>`
@@ -60,9 +61,9 @@ fn main() {
         vote_seconds: 30,
         theme: "classic".into(),
     };
-    g.apply(HOST_DEVICE, Action::UpdateSettings { settings }).unwrap();
-    let infos = PLAYERS.iter().map(|(id, name, avatar)| PlayerInfo { id: (*id).into(), name: (*name).into(), avatar: (*avatar).into(), calibrated: true }).collect();
-    g.apply(HOST_DEVICE, Action::AddPlayers { players: infos }).unwrap();
+    g.apply(HOST_DEVICE, Action::UpdateSettings { settings: settings.clone() }).unwrap();
+    let infos: Vec<PlayerInfo> = PLAYERS.iter().map(|(id, name, avatar)| PlayerInfo { id: (*id).into(), name: (*name).into(), avatar: (*avatar).into(), calibrated: true }).collect();
+    g.apply(HOST_DEVICE, Action::AddPlayers { players: infos.clone() }).unwrap();
     save(&g, "lobby");
     g.apply(HOST_DEVICE, Action::Start).unwrap();
 
@@ -76,6 +77,9 @@ fn main() {
         let r = g.round.clone().unwrap();
         let lie = r.lie.unwrap();
         g.apply(HOST_DEVICE, Action::StartAnswer).unwrap();
+        if round == 1 {
+            save(&g, "answering");
+        }
         g.apply(HOST_DEVICE, Action::SubmitVerdict { verdict: verdict(lie, round) }).unwrap();
         if round == 1 {
             save(&g, "voting");
@@ -94,5 +98,27 @@ fn main() {
         g.apply(HOST_DEVICE, Action::EndGame).unwrap();
     }
     save(&g, "finished");
+
+    // Histoire (agent du KGB) : prologue et premier chapitre, pour le README.
+    let mut g = Game::new(StdRng::seed_from_u64(11));
+    let story = Settings { theme: "kgb".into(), ..settings.clone() };
+    g.apply(HOST_DEVICE, Action::UpdateSettings { settings: story }).unwrap();
+    g.apply(HOST_DEVICE, Action::AddPlayers { players: infos.clone() }).unwrap();
+    g.apply(HOST_DEVICE, Action::Start).unwrap();
+    save(&g, "story_asking");
+
+    // Mode libre : la salle d'interrogatoire, puis un verdict suivi d'un aveu.
+    let mut g = Game::new(StdRng::seed_from_u64(13));
+    let free = Settings { mode: GameMode::Free, ..settings };
+    g.apply(HOST_DEVICE, Action::UpdateSettings { settings: free }).unwrap();
+    g.apply(HOST_DEVICE, Action::AddPlayers { players: infos }).unwrap();
+    g.apply(HOST_DEVICE, Action::Start).unwrap();
+    save(&g, "free");
+    let question = "As-tu déjà lu le journal intime de quelqu'un ?".to_string();
+    g.apply(HOST_DEVICE, Action::Ask { subject: "hugo".into(), question, asker: Some("ines".into()) }).unwrap();
+    g.apply(HOST_DEVICE, Action::StartAnswer).unwrap();
+    g.apply(HOST_DEVICE, Action::SubmitVerdict { verdict: verdict(true, 1) }).unwrap();
+    g.apply(HOST_DEVICE, Action::Confess { lie: true }).unwrap();
+    save(&g, "free_reveal");
     eprintln!("{round} manches, vues dans {dir}");
 }

@@ -32,6 +32,9 @@ anglais ; commentaires et textes d'interface en français.
   identifiants de la console, réponses aux déclarations, compte de service. Captures et
   visuels régénérés par `scripts/store/shots.sh` et `graphics.sh` (vraies vues du moteur
   via `crates/youliar-core/examples/store_views.rs`). `PRIVACY.md` : politique publiée.
+- `docs/screenshots/` — captures et GIF du README (visite, révélation, polygraphe),
+  régénérés par `scripts/docs/readme.sh` (Chrome sans interface + ffmpeg, mêmes vues du
+  moteur et même maquette `scripts/store/mock.js`). À relancer après un changement visible.
 - `ui/` — `app.js` (écrans), `web-shim.js` (émule `window.__TAURI__` dans le navigateur :
   wasm + localStorage + WebSocket, reprise après rechargement via sessionStorage),
   `media.js`, `fx.js`, `light.js`, `edge.html`, `style.css` (tailles en `rem` : le réglage
