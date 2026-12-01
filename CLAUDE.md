@@ -124,6 +124,9 @@ L'identifiant de signature fixe garde les autorisations micro/caméra entre deux
    Après un changement visible de l'UI : `scripts/docs/readme.sh`, `scripts/store/promo.sh`,
    `scripts/store/play_listing.py` (venv avec google-api-python-client et google-auth, à
    recréer : le bloc-notes est purgé), puis `scripts/ad/build.sh` (film) ; commiter les images.
+   APK et AAB sur la release GitHub : la CI ne les y met pas ; `scripts/release/android_github.sh vx.y.z`
+   les compile ici et les joint (fait à la main depuis 0.12.2 : plus de minutes GitHub
+   Actions le 2026-12-01, la CI peut ne plus tourner, compiler alors tout ici).
 5. Installer sur ce Mac le build de la CI (`YouLiar_universal.app.tar.gz`, extrait dans un
    dossier vide du bloc-notes), ou laisser l'app installée se mettre à jour via son bandeau.
 
