@@ -6,6 +6,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 Les versions 0.1.0 à 0.3.0 sont des étapes de développement antérieures à l'historique git,
 qui commence à 0.4.0. Elles sont décrites ici pour garder la trace des choix, sans tag.
 
+## [0.12.2] — 2026-12-01
+
+### Corrigé
+- **Android** : l'icône de YouLiar s'affiche enfin sur l'écran d'accueil (c'était l'icône
+  par défaut de Tauri) ; icône adaptative, compatible avec les icônes à thème.
+
 ## [0.12.1] — 2026-11-30
 
 ### Ajouté
