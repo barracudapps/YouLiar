@@ -113,7 +113,10 @@ L'identifiant de signature fixe garde les autorisations micro/caméra entre deux
    `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/barracudapps/YouLiar.git master vx.y.z`
    puis `git update-ref refs/remotes/origin/master master` (origin/master reste sinon périmé).
    gh (brew) est connecté avec le scope `workflow`, requis pour modifier `.github/workflows`.
-3. Vérifier que le tag a lancé la CI : `gh run list -R barracudapps/YouLiar`. Sinon :
+3. Vérifier que le tag a lancé la CI : `gh run list -R barracudapps/YouLiar`. **Minutes
+   GitHub Actions épuisées le 2026-12-01** (la 0.12.2 est passée juste avant) : si le run
+   échoue ou ne démarre pas, faute de crédits, compiler ici (bureau macOS, Android, envoi
+   Play par `play_upload.py`) et le dire à l'utilisateur (Windows/Linux impossibles ici). Sinon :
    `gh workflow run release.yml -R barracudapps/YouLiar --ref master -f tag=vx.y.z`
    (`-f android_only=true` ne recompile que l'APK d'une release déjà publiée). Suivre avec
    `gh run watch <id> --exit-status` en arrière-plan (~15 min, Android le plus long).
@@ -147,14 +150,19 @@ ne jamais les régénérer (les apps installées refuseraient les mises à jour)
   `NODE_PATH=scripts/e2e/node_modules`.
 - Halo : comportement réel testé sur l'écran de l'utilisateur ; la fenêtre principale est
   ramenée dans le cadre puis restaurée.
-- Pas encore testé sur un vrai téléphone (avertissement de certificat iPhone notamment ;
-  app Android jamais installée sur un appareil : à faire dès la mise en ligne sur Play).
-- Google Play : 0.12.1 envoyée à l'examen le 2026-11-30 (première version), puis fiche
-  remplacée le même jour (icône, bannière, 8 visuels promo). Suivre l'état dans la console
+- Téléphone réel : l'utilisateur a installé l'APK sur son Samsung le 2026-12-01 et a vu
+  l'icône par défaut de Tauri (corrigé en 0.12.2, icône adaptative) ; confirmation de la
+  nouvelle icône et d'une vraie partie sur téléphone pas encore reçue. iPhone (avertissement
+  de certificat) jamais essayé.
+- Google Play : 0.12.1 envoyée à l'examen le 2026-11-30 (première version), fiche remplacée
+  le même jour (icône, bannière, 8 visuels promo), puis 0.12.2 envoyée par la CI le
+  2026-12-01 (remplace la 0.12.1 en examen). La console demande encore le **statut de
+  commerçant** (DSA, bandeau « Declare your trader status ») : à faire par l'utilisateur.
+  La page « Services Play Jeux » est facultative : ne pas la configurer (aucun SDK). Suivre l'état dans la console
   (Publication → vue d'ensemble) ; un refus arrive par e-mail avec le motif. Vidéo de la
   fiche : seule une URL YouTube est acceptée (pas encore fournie par l'utilisateur).
 - Mise à jour réelle d'une version installée vers la suivante pas encore observée : ce Mac
-  a encore la 0.11.0 alors que la 0.12.1 est publiée ; l'utilisateur doit ouvrir l'app et
+  a encore la 0.11.0 alors que la 0.12.2 est publiée ; l'utilisateur doit ouvrir l'app et
   vérifier le bandeau, l'installation et le redémarrage.
 - Film publicitaire : jamais écouté (vérifié par spectrogramme et images) ; demander un
   retour à l'utilisateur avant de le diffuser.
