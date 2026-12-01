@@ -65,6 +65,11 @@ envoi à Google Play exige un `versionCode` nouveau, déduit de la version : un 
 envoyé ne peut pas être renvoyé, il faut une version corrective.
 Un tag déjà poussé se recompile depuis l'onglet Actions (« Run workflow »).
 
+La CI n'ajoute pas l'Android à la release GitHub. `scripts/release/android_github.sh vx.y.z`
+compile ici l'APK universelle et l'AAB, signés avec le keystore, et les y joint
+(`YouLiar_x.y.z_android.apk` / `.aab`). Sans minutes GitHub Actions, tout se fait aussi en
+local : builds de bureau (voir plus bas), `play_upload.py` pour Google Play.
+
 Secrets du dépôt (Settings → Secrets and variables → Actions) :
 
 | Secret | Contenu |

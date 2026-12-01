@@ -8,6 +8,9 @@ qui commence à 0.4.0. Elles sont décrites ici pour garder la trace des choix, 
 
 ## [0.12.2] — 2026-12-01
 
+### Ajouté
+- **Android sans Google Play** : l'APK (et l'AAB) sont joints à la release GitHub.
+
 ### Corrigé
 - **Android** : l'icône de YouLiar s'affiche enfin sur l'écran d'accueil (c'était l'icône
   par défaut de Tauri) ; icône adaptative, compatible avec les icônes à thème.

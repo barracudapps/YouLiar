@@ -60,7 +60,8 @@ publicité, contenu des histoires et questions).
 * **Identifiant publicitaire** : non utilisé.
 * **Application gouvernementale / fonctions financières / santé** : non.
 * **Catégorie** : Jeu → Casual. Contact : barracudapps@gmail.com, site : le dépôt GitHub.
-* **Étiquetage IA des éléments** : non (captures réelles de l'app, bannière en HTML).
+* **Étiquetage IA des éléments** : non (captures réelles de l'app, visuels composés dans
+  PhotoCraft par `scripts/store/promo.sh`, sans génération).
 
 ## Publication automatique
 
@@ -75,4 +76,9 @@ publicité, contenu des histoires et questions).
   canal) avec les « Nouveautés » tirées du CHANGELOG. Google examine chaque version avant
   diffusion (quelques heures à quelques jours).
 * Signature : Play App Signing. Le keystore `~/.tauri/youliar-android.jks` est la clé
-  d'importation ; Google détient la clé de signature de l'application.
+  d'importation ; Google détient la clé de signature de l'application. L'APK jointe aux
+  releases GitHub (`scripts/release/android_github.sh`) est signée par la clé
+  d'importation : elle ne peut pas mettre à jour l'app installée par Play, ni l'inverse.
+* Icône du lanceur : adaptative, produite par `scripts/release/android_icon.sh` (lancé par
+  `npm run icons`). L'icône de la fiche (`graphics/icon-512.png`) est envoyée à part
+  (`scripts/store/play_listing.py`).

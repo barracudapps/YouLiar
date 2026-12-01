@@ -90,6 +90,7 @@ Les visuels de la fiche [Google Play](https://play.google.com/store/apps/details
 | Plateforme | Où | Mises à jour |
 |---|---|---|
 | **Android** | [Google Play](https://play.google.com/store/apps/details?id=com.barracudapps.youliar) | par Google Play |
+| **Android** (sans Play) | [Releases](https://github.com/barracudapps/YouLiar/releases/latest) : `YouLiar_x.y.z_android.apk` | à la main (télécharger la nouvelle APK) |
 | **macOS** (Apple Silicon et Intel) | [Releases](https://github.com/barracudapps/YouLiar/releases/latest) : `YouLiar_x.y.z_universal.dmg` | automatiques, dans l'app |
 | **Windows** | [Releases](https://github.com/barracudapps/YouLiar/releases/latest) : `YouLiar_x.y.z_x64-setup.exe` | automatiques, dans l'app |
 | **Linux** | [Releases](https://github.com/barracudapps/YouLiar/releases/latest) : `.AppImage` ou `.deb` | automatiques avec l'AppImage |
@@ -101,6 +102,11 @@ Les visuels de la fiche [Google Play](https://play.google.com/store/apps/details
   lancement : sur macOS, clic droit sur YouLiar → *Ouvrir* (ou Réglages → Confidentialité
   et sécurité → *Ouvrir quand même*) ; sur Windows, SmartScreen → *Informations
   complémentaires* → *Exécuter*. Les mises à jour suivantes ne redemandent rien.
+- L'APK des releases et l'app de Google Play ne sont pas signées par la même clé (Google
+  signe lui-même ce qu'il distribue) : l'une ne met pas l'autre à jour. Pour passer de
+  l'une à l'autre, désinstaller d'abord (les profils de joueurs sont alors perdus).
+  Android demande d'autoriser l'installation depuis le navigateur ou le gestionnaire de
+  fichiers au premier essai.
 - iOS n'est pas publié : distribuer une app iPhone demande un compte Apple Developer.
 
 ---
@@ -287,7 +293,8 @@ propre verdict ; pour un jeu de soirée, la confidentialité passe avant.
 
 ## Mises à jour
 
-- **Android** : Google Play installe les nouvelles versions.
+- **Android** : Google Play installe les nouvelles versions. L'APK des releases ne se met
+  pas à jour seule : installer la nouvelle APK par-dessus garde les profils.
 - **Bureau** : l'application vérifie au démarrage puis toutes les 6 heures ; un bandeau
   propose d'installer la nouvelle version, qui redémarre l'app. Rien ne s'installe sans un
   clic, pour ne jamais couper une partie. Les paquets sont signés (minisign) et refusés si
