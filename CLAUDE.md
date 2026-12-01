@@ -23,7 +23,9 @@ anglais ; commentaires et textes d'interface en français.
   `update.rs` (mises à jour : greffon updater sur bureau, lien APK sur Android, événement
   `update-available`, jamais d'installation sans clic).
 - `src-tauri/gen/android` — projet Android versionné (manifeste avec autorisations, signature
-  si `keystore.properties` existe).
+  si `keystore.properties` existe). Icône : adaptative (dégradé en vecteur + onde blanche),
+  produite par `scripts/release/android_icon.sh` depuis `src-tauri/app-icon.png` ; toujours
+  passer par `npm run icons` (un `tauri icon` seul remet un fond blanc).
 - `.github/workflows/release.yml` — à chaque tag `vx.y.z` : vérifie les versions, release
   brouillon (texte = section du CHANGELOG), builds macOS universel / Windows / Linux,
   publication → les apps de bureau se mettent à jour ; l'AAB Android part sur Google Play
