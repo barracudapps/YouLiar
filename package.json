@@ -7,7 +7,7 @@
     "tauri": "tauri",
     "dev": "tauri dev",
     "build": "tauri build",
-    "icons": "tauri icon src-tauri/app-icon.png",
+    "icons": "tauri icon src-tauri/app-icon.png && scripts/release/android_icon.sh",
     "web": "scripts/build-web.sh"
   },
   "devDependencies": {
